@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoho One Migration — Systems Audit &amp; Roadmap | Zulfiqar Ali</title>
+<meta name="description" content="Working demo: audit scattered business systems, map the data, and plan a move into Zoho One. Built by Zulfiqar Ali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* hallmark: custom · signature: consignment manifest that fills as you plan the move · critique: manifest rail carries state, sections stay quiet */
+:root{
+  --paper:#f6f7f4; --ink:#16211b; --ledger:#123b2f; --ledger-2:#1b5442;
+  --stamp:#c8281c; --ochre:#d99a26; --line:#c9d2c8; --wash:#e9efe7;
+  --font-display:"Archivo",sans-serif; --font-body:"Public Sans",sans-serif; --font-mono:"IBM Plex Mono",monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+a{color:var(--ledger-2)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* header */
+header{border-bottom:2px solid var(--ink)}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:900;font-size:20px;letter-spacing:-.02em}
+.brand small{display:block;font-family:var(--font-mono);font-weight:400;font-size:12px;color:var(--ledger-2)}
+.hbar nav{display:flex;gap:22px;flex-wrap:wrap}
+.hbar nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.hbar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero: the consignment note */
+.hero{padding:56px 0 44px}
+.hero h1{font-family:var(--font-display);font-weight:900;font-size:clamp(40px,6.2vw,84px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px;max-width:15ch;overflow-wrap:break-word}
+.hero h1 .move{color:var(--ledger-2)}
+.hero p.lede{font-size:20px;max-width:56ch;margin:0 0 26px}
+.sim{display:inline-block;border:1.5px dashed var(--stamp);color:var(--stamp);font-family:var(--font-mono);font-size:13px;padding:6px 12px;transform:rotate(-1.2deg);margin-bottom:22px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--ledger);color:var(--paper);border:2px solid var(--ledger);padding:14px 26px;font-weight:700;text-decoration:none;display:inline-block;transition:transform 160ms var(--ease),background 160ms var(--ease)}
+.btn:hover{background:var(--ledger-2)}
+.btn.ghost{background:transparent;color:var(--ledger)}
+.btn.ghost:hover{background:var(--wash)}
+
+/* layout with manifest rail */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start;padding-bottom:80px}
+section.block{padding:52px 0 8px;border-top:2px solid var(--ink);margin-top:52px}
+section.block:first-child{border-top:0;margin-top:0;padding-top:8px}
+h2{font-family:var(--font-display);font-weight:900;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.025em;line-height:1.05;margin:0 0 10px}
+.sub{max-width:60ch;margin:0 0 28px;color:#33413a}
+
+/* audit rows */
+.audit{border-top:1px solid var(--line)}
+.sys{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.sys b{font-family:var(--font-display);font-size:18px}
+.sys span{display:block;font-size:14px;color:#46554c}
+.sys .dest{font-family:var(--font-mono);font-size:13px;color:var(--ledger-2)}
+.toggle{border:2px solid var(--ink);background:transparent;padding:8px 16px;font-weight:700;font-size:14px;min-width:118px;transition:background 160ms var(--ease),color 160ms var(--ease),transform 160ms var(--ease)}
+.toggle[aria-pressed="true"]{background:var(--ledger);color:var(--paper);border-color:var(--ledger)}
+.score{font-family:var(--font-mono);font-size:15px;margin-top:18px}
+.score b{font-size:26px;color:var(--ledger-2)}
+
+/* roadmap route */
+.route{position:relative;margin:10px 0 0;padding-left:34px}
+.route::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;background:repeating-linear-gradient(var(--ledger-2) 0 8px,transparent 8px 15px)}
+.stop{position:relative;padding:0 0 30px}
+.stop::before{content:"";position:absolute;left:-34px;top:4px;width:23px;height:23px;border-radius:50%;background:var(--paper);border:3px solid var(--ledger-2)}
+.stop.done::before{background:var(--ledger-2)}
+.stop button.head{background:none;border:0;padding:0;text-align:left;font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--ink)}
+.stop .when{font-family:var(--font-mono);font-size:13px;color:var(--ledger-2);margin-left:10px}
+.stop .detail{display:none;max-width:62ch;margin-top:8px;color:#33413a}
+.stop.open .detail{display:block}
+.stop .detail ul{margin:8px 0 0;padding-left:20px}
+
+/* mapping table */
+.mapwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{font-family:var(--font-mono);font-weight:600;font-size:13px;color:var(--ledger-2);border-bottom:2px solid var(--ink)}
+td.from{font-weight:600}
+td select{font:inherit;font-size:15px;padding:7px 10px;border:1.5px solid var(--ink);background:var(--paper);max-width:100%}
+.tag{font-family:var(--font-mono);font-size:12px;padding:3px 9px;border:1.5px solid var(--ochre);color:#7a5605;white-space:nowrap}
+.tag.ok{border-color:var(--ledger-2);color:var(--ledger-2)}
+
+/* workflows */
+.flow{border:2px solid var(--ink);padding:22px;margin-bottom:18px;background:#fff}
+.flow h3{font-family:var(--font-display);font-size:21px;margin:0 0 4px}
+.flow p{margin:0 0 16px;color:#33413a;max-width:60ch}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--font-mono);font-size:13px}
+.chain .node{border:1.5px solid var(--ledger-2);padding:7px 12px;background:var(--wash)}
+.chain .arr{color:var(--stamp);font-weight:600}
+.flow .toggle{margin-top:16px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.field{margin-bottom:24px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field output{font-family:var(--font-mono);color:var(--ledger-2)}
+input[type=range]{width:100%;accent-color:var(--ledger-2);height:32px}
+.result{background:var(--ledger);color:var(--paper);padding:28px}
+.result .big{font-family:var(--font-display);font-weight:900;font-size:clamp(36px,4.5vw,56px);line-height:1;letter-spacing:-.02em}
+.result p{margin:10px 0 0;color:#cfe0d4}
+.result .row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #2c5f4c;padding:12px 0;font-size:15px}
+.result .row b{font-family:var(--font-mono)}
+
+/* manifest rail */
+.manifest{position:sticky;top:24px;border:2px solid var(--ink);background:#fff;padding:24px}
+.manifest h2{font-size:24px}
+.manifest .no{font-family:var(--font-mono);font-size:13px;color:var(--ledger-2);margin-bottom:16px}
+.manifest ul{list-style:none;margin:0 0 18px;padding:0}
+.manifest li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.manifest li b{font-family:var(--font-mono);text-align:right}
+.manifest .stamp{border:2.5px solid var(--stamp);color:var(--stamp);font-family:var(--font-display);font-weight:900;text-align:center;padding:10px;transform:rotate(-2deg);letter-spacing:.06em;margin:18px 0}
+.manifest .btn{display:block;text-align:center}
+.manifest small{display:block;margin-top:12px;color:#46554c;font-size:13px}
+
+footer{border-top:2px solid var(--ink);padding:36px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:0;max-width:52ch}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .manifest{position:static;order:2}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .sys{grid-template-columns:minmax(0,1fr) auto}
+  .sys .dest{display:none}
+  .wrap{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <div class="brand">Zulfiqar Ali<small>zulfiqarali.tech</small></div>
+    <nav aria-label="Sections">
+      <a href="#audit">Systems audit</a><a href="#roadmap">Roadmap</a><a href="#mapping">Data mapping</a><a href="#workflows">Automations</a><a href="#roi">Time saved</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <span class="sim">Working demo — simulated business, real planning logic</span>
+  <h1>Move the whole business into <span class="move">Zoho One.</span></h1>
+  <p class="lede">One consignment, planned properly: audit what you run today, map every record to its new home, switch on the automations, and see what the move hands back in hours. Built for an Australian operator running sales, jobs, invoices and support across too many logins.</p>
+  <div class="cta-row">
+    <a class="btn" href="#audit">Start the audit</a>
+    <a class="btn ghost" href="mailto:contact.zulfi3402135@icloud.com?subject=Zoho%20One%20migration%20—%20A%245–10k%20scope">Email Zulfiqar about your move</a>
+  </div>
+</div>
+
+<div class="wrap layout">
+<main>
+  <section class="block" id="audit">
+    <h2>Systems audit</h2>
+    <p class="sub">Tick what the business runs today. Each system you mark is loaded onto the manifest at right, with the Zoho One app that replaces it.</p>
+    <div class="audit" id="auditList"></div>
+    <p class="score">Systems marked: <b id="sysCount">0</b> &nbsp;·&nbsp; subscriptions retired on cutover: <b id="subCount">0</b></p>
+  </section>
+
+  <section class="block" id="roadmap">
+    <h2>Migration roadmap</h2>
+    <p class="sub">Four stops, no big-bang weekend. Open each stop to see what happens, who signs it off, and what could go wrong if it is rushed.</p>
+    <div class="route" id="route"></div>
+  </section>
+
+  <section class="block" id="mapping">
+    <h2>Data mapping</h2>
+    <p class="sub">Every field gets a destination before anything moves. Change a destination and the check column tells you if that record will land clean or needs cleaning first.</p>
+    <div class="mapwrap"><table>
+      <thead><tr><th>Today</th><th>Field</th><th>Goes to</th><th>Check</th></tr></thead>
+      <tbody id="mapBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="workflows">
+    <h2>Automation workflows</h2>
+    <p class="sub">The point of one system is work that moves itself. Switch each workflow on and watch the manifest fill.</p>
+    <div id="flows"></div>
+  </section>
+
+  <section class="block" id="roi">
+    <h2>Time saved calculator</h2>
+    <p class="sub">Drag to your real numbers. The estimate counts double entry, chasing invoices and re-typing job details — the three leaks a Zoho One move usually plugs first.</p>
+    <div class="calc">
+      <div>
+        <div class="field"><label for="staff">Staff touching admin <output id="staffOut"></output></label><input type="range" id="staff" min="2" max="60" value="12"></div>
+        <div class="field"><label for="hours">Admin hours per person, weekly <output id="hoursOut"></output></label><input type="range" id="hours" min="1" max="20" value="6"></div>
+        <div class="field"><label for="rate">Loaded hourly cost (A$) <output id="rateOut"></output></label><input type="range" id="rate" min="30" max="120" value="55"></div>
+        <div class="field"><label for="subs">Monthly subscriptions retired (A$) <output id="subsOut"></output></label><input type="range" id="subs" min="0" max="3000" step="50" value="850"></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="yearSave">A$0</div>
+        <p>estimated value handed back per year</p>
+        <div class="row"><span>Hours recovered yearly</span><b id="hrsYear">0</b></div>
+        <div class="row"><span>Subscriptions retired yearly</span><b id="subsYear">A$0</b></div>
+        <div class="row"><span>Migration budget (A$5–10k) pays back in</span><b id="payback">—</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="manifest" aria-label="Migration manifest">
+  <h2>Consignment manifest</h2>
+  <div class="no">No. ZA-2026-008 · Australia · Zoho One</div>
+  <ul>
+    <li><span>Systems loaded</span><b id="mSystems">0</b></li>
+    <li><span>Roadmap stops opened</span><b id="mStops">0 / 4</b></li>
+    <li><span>Fields mapped clean</span><b id="mFields">0 / 6</b></li>
+    <li><span>Automations switched on</span><b id="mFlows">0 / 3</b></li>
+    <li><span>Yearly value estimate</span><b id="mValue">A$0</b></li>
+  </ul>
+  <div class="stamp" id="stamp">NOT YET LOADED</div>
+  <a class="btn" href="mailto:contact.zulfi3402135@icloud.com?subject=Zoho%20One%20migration%20—%20my%20manifest">Send this manifest to Zulfiqar</a>
+  <small>Demo figures are simulated. A real engagement starts with your actual systems, exports and sign-off at each stop.</small>
+</aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Zulfiqar Ali</strong> — full-stack developer building websites, SaaS products, Shopify stores and AI agents. This page is a working demo for a Zoho One migration engagement (A$5–10k scope).</p>
+    <p><a href="https://zulfiqarali.tech">zulfiqarali.tech</a><br><a href="mailto:contact.zulfi3402135@icloud.com">contact.zulfi3402135@icloud.com</a></p>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>'A$'+Math.round(n).toLocaleString('en-AU');
+const state={systems:new Set(),stops:new Set(),flows:new Set(),clean:0,value:0};
+
+/* audit */
+const systems=[
+ ["Spreadsheet job register","Jobs, crews and due dates in shared sheets","Zoho Projects"],
+ ["Standalone CRM","Leads and quotes, disconnected from jobs","Zoho CRM"],
+ ["Accounting package","Invoices re-typed from job sheets","Zoho Books"],
+ ["Helpdesk inbox","Support in a shared mailbox","Zoho Desk"],
+ ["Paper timesheets","Hours photographed and sent in","Zoho People"],
+ ["File drive chaos","Quotes, photos and contracts everywhere","Zoho WorkDrive"],
+ ["Email marketing tool","Campaigns with a stale contact list","Zoho Campaigns"],
+ ["E-sign service","Contracts signed outside the record","Zoho Sign"]
+];
+const auditList=$('#auditList');
+systems.forEach(([name,desc,dest],i)=>{
+  const row=document.createElement('div');row.className='sys';
+  row.innerHTML=`<div><b>${name}</b><span>${desc}</span></div><div class="dest">→ ${dest}</div>`;
+  const b=document.createElement('button');b.className='toggle';b.textContent='We run this';b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Loaded ✓':'We run this';on?state.systems.add(i):state.systems.delete(i);render();};
+  row.appendChild(b);auditList.appendChild(row);
+});
+
+/* roadmap */
+const stops=[
+ ["Audit and freeze","Week 1","Exports from every system, duplicates counted, fields agreed. Nothing moves yet.",["Full data export taken and stored","Duplicate customers merged on paper first","Sign-off: owner confirms the field list"]],
+ ["Build the new home","Weeks 2–3","Zoho One configured around how the business actually runs: pipelines, job stages, invoice templates, permissions.",["CRM pipeline matches the real sales process","Books chart of accounts matched to BAS reporting","Roles set so staff see only their work"]],
+ ["Trial load and reconcile","Week 4","A trial import lands, totals are reconciled against the old systems, and a small crew runs live jobs in Zoho.",["Invoice totals match to the cent","Open jobs carried across with history","Crew feedback fixed before cutover"]],
+ ["Cutover and switch off","Week 5","Final delta import over one weekend, automations switched on, old subscriptions cancelled in writing.",["Delta import verified Monday morning","Old tools set read-only, then cancelled","30 days of fixes included in scope"]]
+];
+const route=$('#route');
+stops.forEach(([title,when,desc,items],i)=>{
+  const d=document.createElement('div');d.className='stop';
+  d.innerHTML=`<button class="head" aria-expanded="false">${title}<span class="when">${when}</span></button><div class="detail"><p>${desc}</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  const head=d.querySelector('.head');
+  head.onclick=()=>{const open=d.classList.toggle('open');head.setAttribute('aria-expanded',open);if(open){state.stops.add(i);d.classList.add('done');}render();};
+  route.appendChild(d);
+});
+
+/* mapping */
+const fields=[
+ ["Spreadsheet","Customer name",["Zoho CRM · Accounts","Zoho Books · Contacts","Zoho Desk · Accounts"],0],
+ ["CRM","Quote value (ex GST)",["Zoho CRM · Deals","Zoho Books · Estimates","Zoho Projects · Budget"],0],
+ ["Accounting","Invoice balance",["Zoho Books · Invoices","Zoho CRM · Deals","Zoho Desk · Tickets"],0],
+ ["Job register","Crew assigned",["Zoho Projects · Task owners","Zoho People · Employees","Zoho CRM · Accounts"],0],
+ ["Helpdesk","Ticket priority",["Zoho Desk · Priority","Zoho CRM · Rating","Zoho Projects · Priority"],0],
+ ["Timesheets","Hours worked",["Zoho People · Timesheets","Zoho Books · Invoices","Zoho Projects · Time log"],0]
+];
+const mapBody=$('#mapBody');
+fields.forEach(([from,field,options,correct],i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="from">${from}</td><td>${field}</td>`;
+  const td=document.createElement('td');
+  const sel=document.createElement('select');sel.setAttribute('aria-label',`Destination for ${field}`);
+  options.forEach((o,j)=>{const op=document.createElement('option');op.textContent=o;op.value=j;sel.appendChild(op);});
+  sel.value=String((correct+1)%options.length); /* start one wrong so the check means something */
+  td.appendChild(sel);tr.appendChild(td);
+  const chk=document.createElement('td');tr.appendChild(chk);
+  const check=()=>{const ok=Number(sel.value)===correct;chk.innerHTML=ok?'<span class="tag ok">Lands clean</span>':'<span class="tag">Needs review</span>';tr.dataset.ok=ok?'1':'0';state.clean=[...mapBody.children].filter(r=>r.dataset.ok==='1').length;render();};
+  sel.onchange=check;mapBody.appendChild(tr);check();
+});
+
+/* workflows */
+const flows=[
+ ["Quote accepted, job created","No re-typing the customer, address or scope.",["CRM deal won","Project created","Crew notified","Deposit invoice raised"]],
+ ["Job finished, invoice chased","Completion triggers the invoice and the polite chase sequence.",["Task marked done","Books invoice sent","Reminder day 7","Escalation day 14"]],
+ ["Support ticket becomes work","A customer problem that needs a site visit turns into a scheduled job.",["Desk ticket tagged","Project task created","Customer updated","Ticket closed on completion"]]
+];
+const flowsEl=$('#flows');
+flows.forEach(([title,desc,chain],i)=>{
+  const d=document.createElement('div');d.className='flow';
+  d.innerHTML=`<h3>${title}</h3><p>${desc}</p><div class="chain">${chain.map(c=>`<span class="node">${c}</span>`).join('<span class="arr">→</span>')}</div>`;
+  const b=document.createElement('button');b.className='toggle';b.textContent='Switch on';b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Running ✓':'Switch on';on?state.flows.add(i):state.flows.delete(i);render();};
+  d.appendChild(b);flowsEl.appendChild(d);
+});
+
+/* calculator */
+function calc(){
+  const staff=+$('#staff').value,hours=+$('#hours').value,rate=+$('#rate').value,subs=+$('#subs').value;
+  $('#staffOut').textContent=staff+' people';
+  $('#hoursOut').textContent=hours+' hrs';
+  $('#rateOut').textContent=fmt(rate)+'/hr';
+  $('#subsOut').textContent=fmt(subs)+'/mo';
+  const recovered=staff*hours*0.35*52; /* 35% of admin is double entry/chasing in this model */
+  const labour=recovered*rate, subsYear=subs*12, total=labour+subsYear;
+  state.value=total;
+  $('#yearSave').textContent=fmt(total);
+  $('#hrsYear').textContent=Math.round(recovered).toLocaleString('en-AU')+' hrs';
+  $('#subsYear').textContent=fmt(subsYear);
+  const pm=total>0?Math.max(1,Math.round(7500/(total/12))):0;$('#payback').textContent=total>0?pm+(pm===1?' month':' months'):'—';
+  render();
+}
+['staff','hours','rate','subs'].forEach(id=>$('#'+id).addEventListener('input',calc));
+
+function render(){
+  $('#sysCount').textContent=state.systems.size;
+  $('#subCount').textContent=state.systems.size;
+  $('#mSystems').textContent=state.systems.size;
+  $('#mStops').textContent=state.stops.size+' / 4';
+  $('#mFields').textContent=state.clean+' / 6';
+  $('#mFlows').textContent=state.flows.size+' / 3';
+  $('#mValue').textContent=fmt(state.value);
+  const loaded=state.systems.size>=3&&state.clean===6&&state.flows.size>=2;
+  $('#stamp').textContent=loaded?'READY TO MOVE':'NOT YET LOADED';
+}
+calc();render();
+</script>
+</body>
+</html>
